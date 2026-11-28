@@ -11,8 +11,6 @@ namespace Weekly_Planner.Controls
     /// </summary>
     public partial class DayPanel : FlowLayoutPanel
     {
-        
-
         // Define a constant for the maximum time per day in minutes (24 hours * 60 = 1440 min)
         private const int MAX_TIME_PER_DAY = 1440;
         /// <summary>
@@ -160,12 +158,12 @@ namespace Weekly_Planner.Controls
         /// Adds all activities from a serialized day plan to this panel.
         /// </summary>
         /// <param name="day">The day plan to load.</param>
-        public void Add(PlannerDay day)
+        public void Load(PlannerDay day)
         {
             this.SuspendLayout();
             try
             {
-
+                
                 foreach (var activity in day.ActivitiesList)
                 {
                     var newNote = new Note(activity);

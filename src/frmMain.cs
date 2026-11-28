@@ -1,5 +1,6 @@
 #pragma warning disable WFO1000 // disabled warnings for this file
 
+using System.Diagnostics.Eventing.Reader;
 using System.Text.Json;
 using System.Windows.Forms.VisualStyles;
 using Weekly_Planner.Controls;
@@ -15,6 +16,8 @@ namespace Weekly_Planner
         private int _taskCount = 0;
         private int _totalPlannedTime = 0;
         private int _plannedDays = 0;
+
+
 
         private string _planPath = string.Empty;
 
@@ -111,10 +114,10 @@ namespace Weekly_Planner
             if (string.IsNullOrWhiteSpace(_planPath))
             {
                 using SaveFileDialog dialog = new();
-                dialog.Title = "Export Weekly Planner";
-                dialog.FileName = "WeeklyPlanner.json";
-                dialog.Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*";
-                dialog.DefaultExt = "json";
+                dialog.Title = "تخزين الخطة";
+                dialog.FileName = "Plan.weeklyPlanner";
+                dialog.Filter = "Week Plan Files (*.weeklyPlanner)|*.weeklyPlanner|All Files (*.*)|*.*";
+                dialog.DefaultExt = "weeklyPlanner";
                 dialog.AddExtension = true;
                 dialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
                 dialog.OverwritePrompt = true;
@@ -140,18 +143,24 @@ namespace Weekly_Planner
             //If user already open a week planner and it's not save yet
             if (!_planSaved)
             {
-                if (MessageBox.Show("انت لم تقم بحفظ الجدول الحالي ، هل تريد الجدول الحالي اولا ؟", "تنبيه", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                var result = MessageBox.Show("انت لم تقم بحفظ الجدول الحالي ، هل تريد حفظ التعديلات ؟", "تنبيه", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (result == DialogResult.Cancel)
+                    return;
+
+
+                if(result == DialogResult.Yes)
                 {
                     btnSave.PerformClick();
                     return;
                 }
+                    
             }
 
 
             using OpenFileDialog dialog = new();
-            dialog.Title = "Import Weekly Planner";
-            dialog.Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*";
-            dialog.DefaultExt = "json";
+            dialog.Title = "تحميل خطة";
+            dialog.Filter = "Week Plan Files (*.weeklyPlanner)|*.weeklyPlanner|All Files (*.*)|*.*";
+            dialog.DefaultExt = "weeklyPlanner";
             dialog.AddExtension = true;
             dialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             dialog.CheckPathExists = true;
@@ -176,7 +185,7 @@ namespace Weekly_Planner
 
             try
             {
-                days = StorageManager.Import(loadPath);
+                days = PlannerSerializer.Import(loadPath);
             }
             catch (FileNotFoundException)
             {
@@ -243,31 +252,31 @@ namespace Weekly_Planner
                 switch (day.DayName)
                 {
                     case DayName.Sun:
-                        pnlSunday.Add(day);
+                        pnlSunday.Load(day);
                         break;
 
                     case DayName.Mon:
-                        pnlMonday.Add(day);
+                        pnlMonday.Load(day);
                         break;
 
                     case DayName.Tue:
-                        pnlTuesday.Add(day);
+                        pnlTuesday.Load(day);
                         break;
 
                     case DayName.Wed:
-                        pnlWednesday.Add(day);
+                        pnlWednesday.Load(day);
                         break;
 
                     case DayName.Thu:
-                        pnlThursday.Add(day);
+                        pnlThursday.Load(day);
                         break;
 
                     case DayName.Fri:
-                        pnlFriday.Add(day);
+                        pnlFriday.Load(day);
                         break;
 
                     case DayName.Sat:
-                        pnlSaturday.Add(day);
+                        pnlSaturday.Load(day);
                         break;
                 }
             }
@@ -294,7 +303,7 @@ namespace Weekly_Planner
 
             };
 
-            _planSaved = StorageManager.Export(savePath, days);
+            _planSaved = PlannerSerializer.Export(savePath, days);
 
             if (_planSaved)
             {
@@ -348,12 +357,24 @@ namespace Weekly_Planner
         /// <param name="e">The event data used to cancel closing when needed.</param>
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (!_planSaved && MessageBox.Show("انت لم تقم بحفظ التعديلات ، هل تريد الحفظ ؟", "حفظ التعديلات", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (!_planSaved )
             {
-                btnSave.PerformClick();
-                e.Cancel = true;
-                return;
+                var result = MessageBox.Show("انت لم تقم بحفظ التعديلات ، هل تريد الحفظ ؟", "حفظ التعديلات", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Cancel)
+                    e.Cancel = true;
+
+                else if (result == DialogResult.Yes)
+                {
+                    btnSave.PerformClick();
+                    e.Cancel = !_planSaved;
+                }
+                else
+                {
+                    e.Cancel = false;
+                }
             }
+            
         }
 
         /// <summary>

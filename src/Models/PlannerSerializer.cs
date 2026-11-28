@@ -5,7 +5,7 @@ namespace Weekly_Planner.Models
     /// <summary>
     /// Provides JSON-based persistence for weekly planner data.
     /// </summary>
-    public static class StorageManager
+    public static class PlannerSerializer
     {
 
         private static readonly JsonSerializerOptions options = new JsonSerializerOptions
@@ -37,8 +37,13 @@ namespace Weekly_Planner.Models
             PlannerDay[]? days =
                 JsonSerializer.Deserialize<PlannerDay[]>(json, options);
 
+            if (days is null)
+                throw new NullReferenceException("The days object references for null .");
+
+            Validate(days);
+
             // 4. Ensure successful deserialization
-            return days ?? throw new JsonException();
+            return days;
         }
 
 
@@ -66,5 +71,29 @@ namespace Weekly_Planner.Models
             
             return true;
         }
+
+        private static void Validate(PlannerDay[] days)
+        {
+            var usedDays = new HashSet<DayName>();
+
+            foreach(var day in days)
+            {
+                if(day is null)
+                    throw new NullReferenceException("The day object references for null .");
+
+                if (!Enum.IsDefined<DayName>(day.DayName))
+                    throw new JsonException("Dayname value is invalid .");
+
+                if(!usedDays.Add(day.DayName))
+                    throw new JsonException($"There's a duplicate is the days .");         
+
+                day.ActivitiesList =  day.ActivitiesList?.Where(activity => activity is not null).ToList() ?? new();
+
+                if (day.ActivitiesList.Sum(activity =>(long)activity.Duration) > 1440)
+                    throw new JsonException("The total duration of the activities of that day is greater than 1440 min (24 hours) .");
+            }
+        }
+   
+    
     }
 }
