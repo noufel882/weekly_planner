@@ -71,14 +71,14 @@ namespace Weekly_Planner.Forms
         {
             if (string.IsNullOrWhiteSpace(txtTitle.Text))
             {
-                MessageBox.Show("ادخال اسم النشاط");
+                MessageBox.Show("الرجاء إدخال عنوان النشاط","تنبيه",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                txtTitle.Focus();
                 return;
             }
 
             if (_currentMode == Mode.Create)
             {
                 _Activity = new ActivityDetails(txtTitle.Text, txtDescription.Text, (int)nudDuration.Value);
-
                 DialogResult = DialogResult.OK;
             }
 

@@ -34,6 +34,9 @@ namespace Weekly_Planner
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             label1 = new Label();
             panel1 = new Panel();
+            pictureBox3 = new PictureBox();
+            pictureBox2 = new PictureBox();
+            pictureBox1 = new PictureBox();
             label6 = new Label();
             lblPlannedDays = new Label();
             label4 = new Label();
@@ -59,6 +62,9 @@ namespace Weekly_Planner
             pnlMonday = new DayPanel();
             label2 = new Label();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             WeekTable.SuspendLayout();
             SuspendLayout();
             // 
@@ -79,6 +85,9 @@ namespace Weekly_Planner
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(27, 44, 66);
+            panel1.Controls.Add(pictureBox3);
+            panel1.Controls.Add(pictureBox2);
+            panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(lblPlannedDays);
             panel1.Controls.Add(label4);
@@ -88,19 +97,52 @@ namespace Weekly_Planner
             panel1.Font = new Font("Tahoma", 12F);
             panel1.Location = new Point(16, 108);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1730, 147);
+            panel1.Size = new Size(1730, 141);
             panel1.TabIndex = 1;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            pictureBox3.Image = Properties.Resources.clock_icon_64;
+            pictureBox3.Location = new Point(1633, -9);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(93, 77);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 9;
+            pictureBox3.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            pictureBox2.Image = Properties.Resources.tasks_icon_64;
+            pictureBox2.Location = new Point(960, -9);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(93, 77);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 8;
+            pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pictureBox1.Image = Properties.Resources.calendar_icon_641;
+            pictureBox1.Location = new Point(353, -9);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(93, 77);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 7;
+            pictureBox1.TabStop = false;
             // 
             // label6
             // 
             label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label6.AutoSize = true;
             label6.BackColor = Color.FromArgb(1, 34, 38, 74);
-            label6.Font = new Font("Tahoma", 16F);
+            label6.Font = new Font("Tahoma", 16F, FontStyle.Bold);
             label6.ForeColor = Color.Silver;
-            label6.Location = new Point(148, 14);
+            label6.Location = new Point(7, 6);
             label6.Name = "label6";
-            label6.Size = new Size(302, 39);
+            label6.Size = new Size(340, 39);
             label6.TabIndex = 6;
             label6.Text = "عدد الايام المخطط لها";
             // 
@@ -109,11 +151,11 @@ namespace Weekly_Planner
             lblPlannedDays.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lblPlannedDays.AutoSize = true;
             lblPlannedDays.BackColor = Color.FromArgb(1, 34, 38, 74);
-            lblPlannedDays.Font = new Font("Tahoma", 20F, FontStyle.Bold);
-            lblPlannedDays.ForeColor = SystemColors.ControlLight;
-            lblPlannedDays.Location = new Point(316, 81);
+            lblPlannedDays.Font = new Font("Tahoma", 16F, FontStyle.Bold);
+            lblPlannedDays.ForeColor = SystemColors.ControlLightLight;
+            lblPlannedDays.Location = new Point(186, 81);
             lblPlannedDays.Name = "lblPlannedDays";
-            lblPlannedDays.Size = new Size(93, 48);
+            lblPlannedDays.Size = new Size(75, 39);
             lblPlannedDays.TabIndex = 5;
             lblPlannedDays.Text = "7/0";
             // 
@@ -122,11 +164,11 @@ namespace Weekly_Planner
             label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             label4.AutoSize = true;
             label4.BackColor = Color.FromArgb(1, 34, 38, 74);
-            label4.Font = new Font("Tahoma", 16F);
+            label4.Font = new Font("Tahoma", 16F, FontStyle.Bold);
             label4.ForeColor = Color.Silver;
-            label4.Location = new Point(803, 14);
+            label4.Location = new Point(746, 6);
             label4.Name = "label4";
-            label4.Size = new Size(189, 39);
+            label4.Size = new Size(211, 39);
             label4.TabIndex = 4;
             label4.Text = "عدد الأنشطة";
             // 
@@ -135,11 +177,11 @@ namespace Weekly_Planner
             lblActivitiesCount.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             lblActivitiesCount.AutoSize = true;
             lblActivitiesCount.BackColor = Color.FromArgb(1, 34, 38, 74);
-            lblActivitiesCount.Font = new Font("Tahoma", 20F, FontStyle.Bold);
-            lblActivitiesCount.ForeColor = SystemColors.ControlLight;
-            lblActivitiesCount.Location = new Point(931, 81);
+            lblActivitiesCount.Font = new Font("Tahoma", 16F, FontStyle.Bold);
+            lblActivitiesCount.ForeColor = SystemColors.ControlLightLight;
+            lblActivitiesCount.Location = new Point(863, 81);
             lblActivitiesCount.Name = "lblActivitiesCount";
-            lblActivitiesCount.Size = new Size(45, 48);
+            lblActivitiesCount.Size = new Size(37, 39);
             lblActivitiesCount.TabIndex = 3;
             lblActivitiesCount.Text = "0";
             // 
@@ -148,11 +190,11 @@ namespace Weekly_Planner
             label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             label3.AutoSize = true;
             label3.BackColor = Color.FromArgb(1, 34, 38, 74);
-            label3.Font = new Font("Tahoma", 16F);
+            label3.Font = new Font("Tahoma", 16F, FontStyle.Bold);
             label3.ForeColor = Color.Silver;
-            label3.Location = new Point(1414, 14);
+            label3.Location = new Point(1302, 6);
             label3.Name = "label3";
-            label3.Size = new Size(285, 39);
+            label3.Size = new Size(325, 39);
             label3.TabIndex = 2;
             label3.Text = "مجموع وقت الأسبوع";
             // 
@@ -161,13 +203,14 @@ namespace Weekly_Planner
             lblTotalTime.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             lblTotalTime.AutoSize = true;
             lblTotalTime.BackColor = Color.FromArgb(1, 34, 38, 74);
-            lblTotalTime.Font = new Font("Tahoma", 20F, FontStyle.Bold);
-            lblTotalTime.ForeColor = SystemColors.ControlLight;
-            lblTotalTime.Location = new Point(1655, 81);
+            lblTotalTime.Font = new Font("Tahoma", 16F, FontStyle.Bold);
+            lblTotalTime.ForeColor = SystemColors.ControlLightLight;
+            lblTotalTime.Location = new Point(1304, 78);
             lblTotalTime.Name = "lblTotalTime";
-            lblTotalTime.Size = new Size(45, 48);
+            lblTotalTime.RightToLeft = RightToLeft.Yes;
+            lblTotalTime.Size = new Size(347, 39);
             lblTotalTime.TabIndex = 1;
-            lblTotalTime.Text = "0";
+            lblTotalTime.Text = "0 يوم 0 ساعة 0 دقيقة";
             // 
             // btnSave
             // 
@@ -175,11 +218,14 @@ namespace Weekly_Planner
             btnSave.FlatStyle = FlatStyle.Popup;
             btnSave.Font = new Font("Tahoma", 16F, FontStyle.Bold);
             btnSave.ForeColor = Color.FromArgb(13, 19, 31);
+            btnSave.Image = Properties.Resources.save_icon_64;
+            btnSave.ImageAlign = ContentAlignment.MiddleLeft;
             btnSave.Location = new Point(41, 19);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(228, 69);
+            btnSave.Size = new Size(187, 69);
             btnSave.TabIndex = 3;
             btnSave.Text = "حفظ";
+            btnSave.TextAlign = ContentAlignment.MiddleRight;
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
             // 
@@ -190,11 +236,14 @@ namespace Weekly_Planner
             btnImport.FlatStyle = FlatStyle.Popup;
             btnImport.Font = new Font("Tahoma", 14F);
             btnImport.ForeColor = Color.FromArgb(79, 209, 197);
-            btnImport.Location = new Point(332, 19);
+            btnImport.Image = Properties.Resources.upload_icon_641;
+            btnImport.ImageAlign = ContentAlignment.MiddleLeft;
+            btnImport.Location = new Point(257, 19);
             btnImport.Name = "btnImport";
-            btnImport.Size = new Size(228, 69);
+            btnImport.Size = new Size(187, 69);
             btnImport.TabIndex = 4;
             btnImport.Text = "إستيراد";
+            btnImport.TextAlign = ContentAlignment.MiddleRight;
             btnImport.UseVisualStyleBackColor = false;
             btnImport.Click += btnImport_Click;
             // 
@@ -250,9 +299,10 @@ namespace Weekly_Planner
             // label11
             // 
             label11.AutoSize = true;
+            label11.BackColor = Color.FromArgb(27, 44, 66);
             label11.Dock = DockStyle.Fill;
             label11.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label11.ForeColor = Color.Silver;
+            label11.ForeColor = Color.White;
             label11.Location = new Point(1485, 1);
             label11.Name = "label11";
             label11.Size = new Size(241, 95);
@@ -263,9 +313,10 @@ namespace Weekly_Planner
             // label10
             // 
             label10.AutoSize = true;
+            label10.BackColor = Color.FromArgb(27, 44, 66);
             label10.Dock = DockStyle.Fill;
             label10.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label10.ForeColor = Color.Silver;
+            label10.ForeColor = Color.White;
             label10.Location = new Point(1239, 1);
             label10.Name = "label10";
             label10.Size = new Size(239, 95);
@@ -276,9 +327,10 @@ namespace Weekly_Planner
             // label9
             // 
             label9.AutoSize = true;
+            label9.BackColor = Color.FromArgb(27, 44, 66);
             label9.Dock = DockStyle.Fill;
             label9.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label9.ForeColor = Color.Silver;
+            label9.ForeColor = Color.White;
             label9.Location = new Point(992, 1);
             label9.Name = "label9";
             label9.Size = new Size(240, 95);
@@ -289,9 +341,10 @@ namespace Weekly_Planner
             // label8
             // 
             label8.AutoSize = true;
+            label8.BackColor = Color.FromArgb(27, 44, 66);
             label8.Dock = DockStyle.Fill;
             label8.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label8.ForeColor = Color.Silver;
+            label8.ForeColor = Color.White;
             label8.Location = new Point(745, 1);
             label8.Name = "label8";
             label8.Size = new Size(240, 95);
@@ -302,9 +355,10 @@ namespace Weekly_Planner
             // label7
             // 
             label7.AutoSize = true;
+            label7.BackColor = Color.FromArgb(27, 44, 66);
             label7.Dock = DockStyle.Fill;
             label7.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label7.ForeColor = Color.Silver;
+            label7.ForeColor = Color.White;
             label7.Location = new Point(498, 1);
             label7.Name = "label7";
             label7.Size = new Size(240, 95);
@@ -315,9 +369,10 @@ namespace Weekly_Planner
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.FromArgb(27, 44, 66);
             label5.Dock = DockStyle.Fill;
             label5.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label5.ForeColor = Color.Silver;
+            label5.ForeColor = Color.White;
             label5.Location = new Point(251, 1);
             label5.Name = "label5";
             label5.Size = new Size(240, 95);
@@ -433,9 +488,10 @@ namespace Weekly_Planner
             // label2
             // 
             label2.AutoSize = true;
+            label2.BackColor = Color.FromArgb(27, 44, 66);
             label2.Dock = DockStyle.Fill;
             label2.Font = new Font("Tahoma", 14F, FontStyle.Bold);
-            label2.ForeColor = Color.Silver;
+            label2.ForeColor = Color.White;
             label2.Location = new Point(4, 1);
             label2.Name = "label2";
             label2.Size = new Size(240, 95);
@@ -462,6 +518,9 @@ namespace Weekly_Planner
             FormClosing += frmMain_FormClosing;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             WeekTable.ResumeLayout(false);
             WeekTable.PerformLayout();
             ResumeLayout(false);
@@ -499,5 +558,8 @@ namespace Weekly_Planner
         private Label label8;
         private Label label7;
         private Label label5;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox1;
     }
 }
