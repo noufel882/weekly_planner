@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics;
+using System.Globalization;
 using System.Text.Json;
 namespace Weekly_Planner.Models
 {
@@ -38,7 +39,7 @@ namespace Weekly_Planner.Models
                 JsonSerializer.Deserialize<PlannerDay[]>(json, options);
 
             if (days is null)
-                throw new NullReferenceException("The days object references for null .");
+                throw new NullReferenceException();
 
             Validate(days);
 
@@ -79,7 +80,7 @@ namespace Weekly_Planner.Models
             foreach(var day in days)
             {
                 if(day is null)
-                    throw new NullReferenceException("The day object references for null .");
+                    throw new JsonException();
 
                 if (!Enum.IsDefined<DayName>(day.DayName))
                     throw new JsonException("Dayname value is invalid .");
@@ -87,13 +88,39 @@ namespace Weekly_Planner.Models
                 if(!usedDays.Add(day.DayName))
                     throw new JsonException($"There's a duplicate is the days .");         
 
-                day.ActivitiesList =  day.ActivitiesList?.Where(activity => activity is not null).ToList() ?? new();
+                //day.ActivitiesList =  day.ActivitiesList?.Where(activity => activity is not null).ToList() ?? new();
+
+                if(day.ActivitiesList is null)
+                {
+                    day.ActivitiesList = new();
+                    continue;
+                }
+
+                int size = day.ActivitiesList.Count;
+
+                for (int i = 0; i < size; i++)
+                {
+                    var activity = day.ActivitiesList[i];
+                    if (activity is null)
+                    {
+                        (activity, day.ActivitiesList[size - 1]) = (day.ActivitiesList[size - 1] , activity);
+                        day.ActivitiesList.RemoveAt(size--);
+                        continue;
+                    }
+                    if (activity.Duration < 0)
+                        activity.Duration = 0;
+
+                    if (activity.Duration > 1440)
+                        throw new JsonException("The total duration of the activities of that day is greater than 1440 min (24 hours) .");
+                }
 
                 if (day.ActivitiesList.Sum(activity =>(long)activity.Duration) > 1440)
                     throw new JsonException("The total duration of the activities of that day is greater than 1440 min (24 hours) .");
+            
+                
             }
+       
         }
-   
-    
+      
     }
 }

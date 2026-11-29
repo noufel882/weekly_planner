@@ -122,7 +122,6 @@
             nudDuration.Increment = new decimal(new int[] { 5, 0, 0, 0 });
             nudDuration.Location = new Point(181, 576);
             nudDuration.Maximum = new decimal(new int[] { 1440, 0, 0, 0 });
-            nudDuration.Minimum = new decimal(new int[] { 5, 0, 0, 0 });
             nudDuration.Name = "nudDuration";
             nudDuration.Size = new Size(180, 35);
             nudDuration.TabIndex = 6;
@@ -148,7 +147,7 @@
             AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(23, 28, 52);
-            ClientSize = new Size(604, 674);
+            ClientSize = new Size(600, 670);
             ControlBox = false;
             Controls.Add(btnClose);
             Controls.Add(nudDuration);

@@ -55,10 +55,10 @@ namespace Weekly_Planner.Forms
             this.Text = "تعديل النشاط";
             _currentMode = Mode.Edit;
             _Activity = new ActivityDetails(activityInfo.Title, activityInfo.Description, activityInfo.Duration);
+            nudDuration.Maximum = AvailableTimeInMinutes;
             txtTitle.Text = activityInfo.Title;
             txtDescription.Text = activityInfo.Description;
             nudDuration.Value = activityInfo.Duration;
-            nudDuration.Maximum = AvailableTimeInMinutes;
 
         }
 

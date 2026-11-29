@@ -1,8 +1,6 @@
 #pragma warning disable WFO1000 // disabled warnings for this file
 
-using System.Diagnostics.Eventing.Reader;
 using System.Text.Json;
-using System.Windows.Forms.VisualStyles;
 using Weekly_Planner.Controls;
 using Weekly_Planner.Models;
 
@@ -151,7 +149,9 @@ namespace Weekly_Planner
                 if(result == DialogResult.Yes)
                 {
                     btnSave.PerformClick();
-                    return;
+                    if (!_planSaved)
+                        return;
+
                 }
                     
             }
@@ -383,9 +383,12 @@ namespace Weekly_Planner
         private void Clear()
         {
             foreach (var day in WeekTable.Controls.OfType<DayPanel>())
-            {
                 day.Clear();
-            }
+
+            TotalPlannedTime = 0;
+            PlanningDays = 0;
+            TasksCount = 0;
+
         }
     }
 }
