@@ -81,11 +81,22 @@ namespace Weekly_Planner
             TotalPlannedTime = 0;
             PlanningDays = 0;
             _planPath = planPath;
-
-            this.LoadPlan(planPath);
+       
         }
 
-
+        private void frmMain_Shown(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(_planPath))
+            {
+                if (!LoadPlan(_planPath))
+                {
+                    _planPath = "";
+                    Properties.Settings.Default.PlanPath = "";
+                    Properties.Settings.Default.Save();
+                }
+            }
+            
+        }
 
         /// <summary>
         /// Recalculates the summary displayed in the main window.
@@ -178,7 +189,7 @@ namespace Weekly_Planner
         /// Loads planner data from the specified JSON file and displays it in the day panels.
         /// </summary>
         /// <param name="loadPath">The path of the JSON file to load.</param>
-        private void LoadPlan(string loadPath)
+        private bool LoadPlan(string loadPath)
         {
 
             PlannerDay[] days;
@@ -194,7 +205,7 @@ namespace Weekly_Planner
                     "تعذر تحميل الخطة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
             catch (DirectoryNotFoundException)
             {
@@ -203,7 +214,7 @@ namespace Weekly_Planner
                     "تعذر تحميل الخطة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
             catch (JsonException)
             {
@@ -212,7 +223,7 @@ namespace Weekly_Planner
                     "خطة غير صالحة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
             catch (UnauthorizedAccessException)
             {
@@ -221,7 +232,7 @@ namespace Weekly_Planner
                     "تعذر تحميل الخطة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
             catch (PathTooLongException)
             {
@@ -230,7 +241,7 @@ namespace Weekly_Planner
                     "تعذر تحميل الخطة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
             catch (IOException)
             {
@@ -239,10 +250,8 @@ namespace Weekly_Planner
                     "تعذر تحميل الخطة",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                return;
+                return false;
             }
-
-
 
             this.Clear();
 
@@ -278,11 +287,15 @@ namespace Weekly_Planner
                     case DayName.Sat:
                         pnlSaturday.Load(day);
                         break;
+
+                    default:
+                        return false;
                 }
             }
 
 
             MarkedAsSavedInPath(loadPath);
+            return true;
         }
 
         /// <summary>

@@ -41,6 +41,13 @@
     </None>
   </ItemGroup>
 
-  <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
+	<ItemGroup>
+		<Compile Update="frmMain.ManagePlan.cs">
+			<DependentUpon>frmMain.cs</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+
+	<ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
 
 </Project>
