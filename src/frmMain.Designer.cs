@@ -45,7 +45,7 @@ namespace Weekly_Planner
             lblTotalTime = new Label();
             btnSave = new Button();
             btnImport = new Button();
-            label12 = new Label();
+            lblVersion = new Label();
             WeekTable = new TableLayoutPanel();
             label11 = new Label();
             label10 = new Label();
@@ -247,18 +247,18 @@ namespace Weekly_Planner
             btnImport.UseVisualStyleBackColor = false;
             btnImport.Click += btnImport_Click;
             // 
-            // label12
+            // lblVersion
             // 
-            label12.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label12.AutoSize = true;
-            label12.BackColor = Color.Transparent;
-            label12.Font = new Font("Tahoma", 6F);
-            label12.ForeColor = Color.Gray;
-            label12.Location = new Point(20, 788);
-            label12.Name = "label12";
-            label12.Size = new Size(72, 14);
-            label12.TabIndex = 5;
-            label12.Text = "version : V1";
+            lblVersion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblVersion.AutoSize = true;
+            lblVersion.BackColor = Color.Transparent;
+            lblVersion.Font = new Font("Tahoma", 6F);
+            lblVersion.ForeColor = Color.Gray;
+            lblVersion.Location = new Point(20, 788);
+            lblVersion.Name = "lblVersion";
+            lblVersion.Size = new Size(94, 14);
+            lblVersion.TabIndex = 5;
+            lblVersion.Text = "version : V1.1.1";
             // 
             // WeekTable
             // 
@@ -506,7 +506,7 @@ namespace Weekly_Planner
             BackColor = Color.FromArgb(23, 28, 52);
             ClientSize = new Size(1760, 815);
             Controls.Add(WeekTable);
-            Controls.Add(label12);
+            Controls.Add(lblVersion);
             Controls.Add(btnImport);
             Controls.Add(btnSave);
             Controls.Add(panel1);
@@ -542,7 +542,7 @@ namespace Weekly_Planner
         private Button btnSave;
         private Button btnImport;
 
-        private Label label12;
+        private Label lblVersion;
         private DayPanel pnlWednesday;
         private DayPanel pnlTuesday;
         private DayPanel pnlMonday;
