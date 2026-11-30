@@ -102,16 +102,20 @@ namespace Weekly_Planner
 
         private void frmMain_Shown(object sender, EventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(_planPath))
+            string lastPlanPath = Properties.Settings.Default.PlanPath;
+            if (!string.IsNullOrWhiteSpace(lastPlanPath))
             {
-                if (!LoadPlan(_planPath))
+                if (!LoadPlan(lastPlanPath))
                 {
                     _planPath = "";
                     Properties.Settings.Default.PlanPath = "";
                     Properties.Settings.Default.Save();
                 }
+                else
+                {
+                    _planPath = lastPlanPath;
+                }
             }
-
         }
 
         /// <summary>

@@ -14,6 +14,7 @@ namespace Weekly_Planner
         [STAThread]
         static void Main(string[] args)
         {
+            
             ApplicationConfiguration.Initialize();
 
             frmMain? mainForm;
