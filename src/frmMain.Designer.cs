@@ -516,7 +516,6 @@ namespace Weekly_Planner
             Text = "main";
             WindowState = FormWindowState.Maximized;
             FormClosing += frmMain_FormClosing;
-            Shown += frmMain_Shown;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();

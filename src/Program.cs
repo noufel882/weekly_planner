@@ -7,26 +7,30 @@ namespace Weekly_Planner
     /// </summary>
     internal static class Program
     {
-      
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
-            string planPath = Properties.Settings.Default.PlanPath;
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            frmMain mainForm;
 
-            if (!string.IsNullOrWhiteSpace(planPath))
-                mainForm = new frmMain(planPath);
+            frmMain? mainForm;
+
+            if (args.Length > 0 && !string.IsNullOrWhiteSpace(args[0]))
+            {
+                mainForm = frmMain.CreateFromFile(args[0]);
+
+                if (mainForm is null)
+                    return;
+            }
             else
-                mainForm = new frmMain();
+            {
+                mainForm = frmMain.CreateFromLastPlan();
+            }
 
             Application.Run(mainForm);
-
         }
     }
 }

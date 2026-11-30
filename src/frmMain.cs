@@ -15,8 +15,6 @@ namespace Weekly_Planner
         private int _totalPlannedTime = 0;
         private int _plannedDays = 0;
 
-
-
         private string _planPath = string.Empty;
 
         private bool _planSaved = true;
@@ -66,22 +64,37 @@ namespace Weekly_Planner
         /// <summary>
         /// Initializes a new instance of the <see cref="frmMain"/> class.
         /// </summary>
-        public frmMain()
+        private frmMain()
         {
             InitializeComponent();
-            TasksCount = 0;
-            TotalPlannedTime = 0;
-            PlanningDays = 0;
+            this.Text = "Untitled Plan";
         }
 
-        public frmMain(string planPath)
+        public static frmMain CreateEmpty()
         {
-            InitializeComponent();
-            TasksCount = 0;
-            TotalPlannedTime = 0;
-            PlanningDays = 0;
-            _planPath = planPath;
-       
+            return new frmMain();
+        }
+
+        public static frmMain? CreateFromFile(string path)
+        {
+            var form = new frmMain();
+
+            if (!form.LoadPlan(path))
+            {
+                form.Dispose();
+                return null;
+            }
+
+            return form;
+        }
+
+        public static frmMain CreateFromLastPlan()
+        {
+            var form = new frmMain();
+
+            form.Shown += form.frmMain_Shown;
+
+            return form;
         }
 
         private void frmMain_Shown(object sender, EventArgs e)
@@ -191,9 +204,7 @@ namespace Weekly_Planner
         /// <param name="loadPath">The path of the JSON file to load.</param>
         private bool LoadPlan(string loadPath)
         {
-
             PlannerDay[] days;
-
             try
             {
                 days = PlannerSerializer.Import(loadPath);
@@ -253,50 +264,11 @@ namespace Weekly_Planner
                 return false;
             }
 
-            this.Clear();
-
-            foreach (var day in days)
-            {
-
-                switch (day.DayName)
-                {
-                    case DayName.Sun:
-                        pnlSunday.Load(day);
-                        break;
-
-                    case DayName.Mon:
-                        pnlMonday.Load(day);
-                        break;
-
-                    case DayName.Tue:
-                        pnlTuesday.Load(day);
-                        break;
-
-                    case DayName.Wed:
-                        pnlWednesday.Load(day);
-                        break;
-
-                    case DayName.Thu:
-                        pnlThursday.Load(day);
-                        break;
-
-                    case DayName.Fri:
-                        pnlFriday.Load(day);
-                        break;
-
-                    case DayName.Sat:
-                        pnlSaturday.Load(day);
-                        break;
-
-                    default:
-                        return false;
-                }
-            }
-
-
+            DisplayPlan(days);
             MarkedAsSavedInPath(loadPath);
             return true;
         }
+
 
         /// <summary>
         /// Creates a plan from the current day panels and saves it to the specified JSON file.
@@ -403,5 +375,52 @@ namespace Weekly_Planner
             TasksCount = 0;
 
         }
+
+        /// <summary>
+        /// Display the plan in the UI
+        /// </summary>
+        /// <param name="days">A list holds the raw details of the plan's days.</param>
+        private void DisplayPlan(PlannerDay[] days)
+        {
+            this.Clear();
+
+            foreach (var day in days)
+            {
+
+                switch (day.DayName)
+                {
+                    case DayName.Sun:
+                        pnlSunday.Load(day);
+                        break;
+
+                    case DayName.Mon:
+                        pnlMonday.Load(day);
+                        break;
+
+                    case DayName.Tue:
+                        pnlTuesday.Load(day);
+                        break;
+
+                    case DayName.Wed:
+                        pnlWednesday.Load(day);
+                        break;
+
+                    case DayName.Thu:
+                        pnlThursday.Load(day);
+                        break;
+
+                    case DayName.Fri:
+                        pnlFriday.Load(day);
+                        break;
+
+                    case DayName.Sat:
+                        pnlSaturday.Load(day);
+                        break;
+
+                }
+            }
+        }
+
+
     }
 }
