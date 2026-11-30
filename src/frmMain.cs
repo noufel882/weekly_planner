@@ -68,6 +68,9 @@ namespace Weekly_Planner
         {
             InitializeComponent();
             this.Text = "Untitled Plan";
+            this.KeyPreview = true;
+
+
         }
 
         public static frmMain CreateEmpty()
@@ -92,7 +95,7 @@ namespace Weekly_Planner
         {
             var form = new frmMain();
 
-            form.Shown += form.frmMain_Shown;
+            form.Shown += form.frmMain_Shown!;
 
             return form;
         }
@@ -108,7 +111,7 @@ namespace Weekly_Planner
                     Properties.Settings.Default.Save();
                 }
             }
-            
+
         }
 
         /// <summary>
@@ -170,14 +173,14 @@ namespace Weekly_Planner
                     return;
 
 
-                if(result == DialogResult.Yes)
+                if (result == DialogResult.Yes)
                 {
                     btnSave.PerformClick();
                     if (!_planSaved)
                         return;
 
                 }
-                    
+
             }
 
 
@@ -342,7 +345,7 @@ namespace Weekly_Planner
         /// <param name="e">The event data used to cancel closing when needed.</param>
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (!_planSaved )
+            if (!_planSaved)
             {
                 var result = MessageBox.Show("انت لم تقم بحفظ التعديلات ، هل تريد الحفظ ؟", "حفظ التعديلات", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
@@ -359,7 +362,7 @@ namespace Weekly_Planner
                     e.Cancel = false;
                 }
             }
-            
+
         }
 
         /// <summary>
@@ -421,6 +424,18 @@ namespace Weekly_Planner
             }
         }
 
-
+        private void frmMain_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Control && e.KeyCode == Keys.S)
+            {
+                btnSave.PerformClick();
+                e.SuppressKeyPress = true;
+            }
+            if (e.Control && e.KeyCode == Keys.O)
+            {
+                btnImport.PerformClick();
+                e.SuppressKeyPress = true;
+            }
+        }
     }
 }
